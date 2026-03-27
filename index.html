@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireHub – Find Jobs & Hire Talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue: #1246AC;
+    --accent: #FF5C35;
+    --gold: #FFB830;
+    --light: #F4F6FF;
+    --white: #ffffff;
+    --gray: #6B7280;
+    --card-bg: #ffffff;
+    --border: #E5E9F5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  nav ul a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--white); }
+
+  .nav-btns { display: flex; gap: 0.75rem; align-items: center; }
+
+  .btn-ghost {
+    padding: 0.5rem 1.25rem;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: var(--white); background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .btn-primary {
+    padding: 0.5rem 1.25rem;
+    background: var(--accent);
+    border: none; border-radius: 8px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: #e04a28; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(18,70,172,0.35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,92,53,0.15) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,92,53,0.15);
+    border: 1px solid rgba(255,92,53,0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    color: var(--accent); font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: normal; color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    line-height: 1.7; margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .search-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex; gap: 0.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .search-box input {
+    flex: 1; padding: 0.75rem 1rem;
+    border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--navy);
+    background: transparent;
+  }
+
+  .search-box button {
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    border: none; border-radius: 10px;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .search-box button:hover { background: #e04a28; }
+
+  .hero-tags {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px; font-size: 0.8rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .tag:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+
+  /* HERO STATS CARD */
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .stat-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--white);
+  }
+
+  .stat-card .num span { color: var(--accent); }
+
+  .stat-card .lbl {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.85rem; margin-top: 0.25rem;
+  }
+
+  .featured-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .company-logo {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; font-weight: 800;
+    font-family: 'Syne', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .featured-card .job-info h4 {
+    color: var(--white); font-size: 0.95rem;
+    font-weight: 700; margin-bottom: 0.2rem;
+  }
+
+  .featured-card .job-info p {
+    color: rgba(255,255,255,0.5); font-size: 0.8rem; margin: 0;
+  }
+
+  .featured-card .salary {
+    margin-left: auto;
+    background: rgba(255,184,48,0.15);
+    border: 1px solid rgba(255,184,48,0.3);
+    color: var(--gold);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px; font-size: 0.78rem; font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+
+  .section-label {
+    display: inline-block;
+    background: rgba(18,70,172,0.08);
+    color: var(--blue);
+    padding: 0.35rem 1rem;
+    border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1rem; letter-spacing: 0.05em;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 800; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--gray); font-size: 1rem; line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .section-header { margin-bottom: 3rem; }
+
+  /* HOW IT WORKS */
+  #how { background: var(--light); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+  .step {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .step:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(10,22,40,0.1); }
+
+  .step-num {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .step h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+
+  .step p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+  /* JOB CARDS */
+  .jobs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .job-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .job-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 12px 40px rgba(18,70,172,0.12);
+    transform: translateY(-4px);
+  }
+
+  .job-card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+
+  .job-card .company-logo { width: 44px; height: 44px; border-radius: 10px; font-size: 1rem; }
+
+  .job-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+  .job-card .company-name { color: var(--gray); font-size: 0.85rem; }
+
+  .job-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+  .meta-tag {
+    background: var(--light);
+    color: var(--navy);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px; font-size: 0.78rem; font-weight: 500;
+  }
+
+  .meta-tag.type { background: rgba(18,70,172,0.08); color: var(--blue); }
+
+  .job-card-footer { display: flex; justify-content: space-between; align-items: center; }
+
+  .job-card .salary-range { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+
+  .apply-btn {
+    padding: 0.45rem 1.1rem;
+    background: var(--navy);
+    color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .apply-btn:hover { background: var(--blue); }
+
+  .view-all-wrap { text-align: center; margin-top: 2.5rem; }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+  /* FOR WHO SPLIT */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .split-card {
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+
+  .split-card.dark {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .split-card.light-blue {
+    background: var(--light);
+    border: 2px solid var(--border);
+  }
+
+  .split-card .icon-big {
+    font-size: 3.5rem; margin-bottom: 1.5rem;
+  }
+
+  .split-card h2 {
+    font-size: 1.75rem; margin-bottom: 0.75rem;
+  }
+
+  .split-card.dark h2 { color: var(--white); }
+
+  .split-card p { line-height: 1.7; margin-bottom: 2rem; }
+  .split-card.dark p { color: rgba(255,255,255,0.6); }
+  .split-card.light-blue p { color: var(--gray); }
+
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+
+  .feature-list li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .split-card.dark .feature-list li { color: rgba(255,255,255,0.8); }
+
+  .feature-list li::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--white); font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .split-card .cta-btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .split-card.dark .cta-btn {
+    background: var(--accent); color: var(--white);
+  }
+
+  .split-card.dark .cta-btn:hover { background: #e04a28; transform: translateY(-2px); }
+
+  .split-card.light-blue .cta-btn {
+    background: var(--navy); color: var(--white);
+  }
+
+  .split-card.light-blue .cta-btn:hover { background: var(--blue); transform: translateY(-2px); }
+
+  /* PRICING */
+  #pricing { background: var(--navy); }
+
+  #pricing .section-title { color: var(--white); }
+  #pricing .section-sub { color: rgba(255,255,255,0.5); }
+  #pricing .section-label { background: rgba(255,92,53,0.15); color: var(--accent); }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .pricing-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .pricing-card.popular {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.03);
+  }
+
+  .pricing-card:hover:not(.popular) { background: rgba(255,255,255,0.08); }
+
+  .popular-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.2rem 1rem;
+    border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-card.popular .plan-name { color: rgba(255,255,255,0.8); }
+
+  .price {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+
+  .price sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+
+  .price .per { font-size: 0.9rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+  .pricing-card.popular .price .per { color: rgba(255,255,255,0.7); }
+
+  .pricing-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 1.5rem 0; }
+
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+
+  .pricing-features li {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.875rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .pricing-card.popular .pricing-features li { color: rgba(255,255,255,0.9); }
+
+  .pricing-features li .check { color: var(--gold); font-weight: 700; }
+
+  .pricing-card.popular .pricing-features li .check { color: var(--white); }
+
+  .plan-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+
+  .pricing-card:not(.popular) .plan-btn {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .pricing-card:not(.popular) .plan-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .pricing-card.popular .plan-btn {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .pricing-card.popular .plan-btn:hover { background: rgba(10,22,40,0.85); }
+
+  /* CATEGORIES */
+  #categories { background: var(--light); }
+
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  .cat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+  }
+
+  .cat-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(18,70,172,0.1); }
+
+  .cat-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .cat-card h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .cat-card p { color: var(--gray); font-size: 0.8rem; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .testi-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .testi-card:hover { box-shadow: 0 12px 40px rgba(10,22,40,0.08); transform: translateY(-4px); }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  .testi-card blockquote {
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--gray); margin-bottom: 1.5rem;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 0.9rem; color: var(--white);
+  }
+
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-role { color: var(--gray); font-size: 0.8rem; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--accent);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    text-align: center;
+    margin: 0 5% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15) 0%, transparent 60%);
+  }
+
+  .cta-banner h2 { font-size: 2.5rem; color: var(--white); margin-bottom: 1rem; position: relative; }
+  .cta-banner p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 2rem; position: relative; }
+
+  .cta-banner .btn-white {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: var(--white);
+    color: var(--accent);
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 800;
+    text-decoration: none; cursor: pointer;
+    border: none; transition: all 0.2s;
+    position: relative;
+  }
+
+  .cta-banner .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 60px 5% 30px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+
+  .footer-brand .logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.875rem; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    color: var(--white); font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-col ul a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none; font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p { font-size: 0.82rem; }
+
+  .footer-social { display: flex; gap: 0.75rem; }
+
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none; font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 100%; max-width: 420px;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.2rem; color: var(--gray);
+  }
+
+  .modal h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .modal p { color: var(--gray); font-size: 0.875rem; margin-bottom: 1.5rem; }
+
+  .tab-switcher {
+    display: flex; background: var(--light);
+    border-radius: 10px; padding: 4px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-btn {
+    flex: 1; padding: 0.6rem;
+    border: none; background: transparent;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--gray);
+  }
+
+  .tab-btn.active { background: var(--white); color: var(--navy); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--navy); }
+
+  .form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--navy);
+    outline: none; transition: border-color 0.2s;
+  }
+
+  .form-group input:focus { border-color: var(--blue); }
+
+  .form-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--navy);
+    color: var(--white);
+    border: none; border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; margin-top: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .form-submit:hover { background: var(--blue); }
+
+  .google-btn {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: all 0.2s; color: var(--navy);
+  }
+
+  .google-btn:hover { background: var(--light); }
+
+  .divider-text {
+    text-align: center; position: relative;
+    color: var(--gray); font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .divider-text::before, .divider-text::after {
+    content: ''; position: absolute; top: 50%; width: 42%;
+    height: 1px; background: var(--border);
+  }
+
+  .divider-text::before { left: 0; }
+  .divider-text::after { right: 0; }
+
+  /* WHATSAPP */
+  .wa-btn {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #25D366;
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    cursor: pointer; z-index: 99;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+
+  .wa-btn:hover { transform: scale(1.1); }
+
+  /* COOKIE */
+  .cookie-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; z-index: 200;
+  }
+
+  .cookie-bar p { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+
+  .cookie-bar .accept {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid, .split, .footer-grid { grid-template-columns: 1fr; }
+    .stat-cards { grid-template-columns: repeat(2, 1fr); }
+    .jobs-grid, .steps, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    nav ul { display: none; }
+    .pricing-card.popular { transform: scale(1); }
+    .cta-banner { margin: 0 3% 60px; padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Hire<span>Hub</span></a>
+  <ul>
+    <li><a href="#jobs">Browse Jobs</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#employers">For Employers</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="#" class="btn-ghost" onclick="openModal()">Login</a>
+    <a href="#" class="btn-primary" onclick="openModal()">Sign Up Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-badge">🚀 Tamil Nadu's #1 Job Platform</div>
+      <h1>Find Your <em>Dream Job</em> or Hire Top Talent</h1>
+      <p>Connect with thousands of companies and job seekers across India. Free for job seekers, powerful for employers.</p>
+      <div class="search-box">
+        <input type="text" placeholder="Job title, skill or company...">
+        <input type="text" placeholder="Location (e.g. Chennai)" style="border-left:1px solid #eee;">
+        <button>Search Jobs</button>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">UI/UX Designer</span>
+        <span class="tag">React Developer</span>
+        <span class="tag">Marketing</span>
+        <span class="tag">Sales Executive</span>
+        <span class="tag">Data Analyst</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="num">12<span>K+</span></div>
+          <div class="lbl">Active Jobs</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3<span>K+</span></div>
+          <div class="lbl">Companies</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2<span>M+</span></div>
+          <div class="lbl">Job Seekers</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">98<span>%</span></div>
+          <div class="lbl">Satisfaction Rate</div>
+        </div>
+      </div>
+      <div class="featured-card">
+        <div class="company-logo" style="background:#1246AC;color:#fff;">G</div>
+        <div class="job-info">
+          <h4>Senior Frontend Developer</h4>
+          <p>Google India · Chennai · Full-time</p>
+        </div>
+        <div class="salary">₹18-28 LPA</div>
+      </div>
+      <div class="featured-card">
+        <div class="company-logo" style="background:#FF5C35;color:#fff;">Z</div>
+        <div class="job-info">
+          <h4>Product Manager</h4>
+          <p>Zoho Corp · Remote · Full-time</p>
+        </div>
+        <div class="salary">₹22-35 LPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header">
+    <div class="section-label">HOW IT WORKS</div>
+    <h2 class="section-title">Get Hired in 3 Simple Steps</h2>
+    <p class="section-sub">Whether you're a job seeker or an employer, HireHub makes the process incredibly simple.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h3>Create Your Free Profile</h3>
+      <p>Sign up in 2 minutes. Add your skills, experience, and upload your resume. Completely free for job seekers forever.</p>
+    </div>
+    <div class="step fade-up" style="transition-delay:0.15s">
+      <div class="step-num">02</div>
+      <h3>Browse & Apply to Jobs</h3>
+      <p>Explore thousands of verified jobs. Filter by location, salary, job type, and category. Apply with one click.</p>
+    </div>
+    <div class="step fade-up" style="transition-delay:0.3s">
+      <div class="step-num">03</div>
+      <h3>Get Hired & Succeed</h3>
+      <p>Get interview calls directly. Track your applications. Land your dream job and build a great career.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header">
+    <div class="section-label">JOB CATEGORIES</div>
+    <h2 class="section-title">Explore by Industry</h2>
+    <p class="section-sub">Find opportunities across all major sectors in India's growing economy.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card fade-up"><div class="cat-icon">💻</div><h4>Technology</h4><p>4,200+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.1s"><div class="cat-icon">📊</div><h4>Finance & Banking</h4><p>1,800+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.2s"><div class="cat-icon">🏥</div><h4>Healthcare</h4><p>2,100+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.3s"><div class="cat-icon">🎨</div><h4>Design & Creative</h4><p>980+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.4s"><div class="cat-icon">📣</div><h4>Marketing</h4><p>1,400+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.5s"><div class="cat-icon">📦</div><h4>Operations & Logistics</h4><p>3,200+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.6s"><div class="cat-icon">🏗️</div><h4>Engineering</h4><p>2,600+ Jobs</p></div>
+    <div class="cat-card fade-up" style="transition-delay:0.7s"><div class="cat-icon">📚</div><h4>Education</h4><p>1,100+ Jobs</p></div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="section-label">LATEST JOBS</div>
+      <h2 class="section-title">Fresh Opportunities</h2>
+    </div>
+    <a href="#" class="btn-outline">View All Jobs →</a>
+  </div>
+  <div class="jobs-grid">
+    <!-- Job 1 -->
+    <div class="job-card fade-up">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#4F46E5;color:#fff;">I</div>
+        <div>
+          <h3>React Frontend Developer</h3>
+          <div class="company-name">Infosys · Bengaluru</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Full-time</span>
+        <span class="meta-tag">🏠 Remote</span>
+        <span class="meta-tag">3-5 yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹12-18 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+    <!-- Job 2 -->
+    <div class="job-card fade-up" style="transition-delay:0.1s">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#059669;color:#fff;">T</div>
+        <div>
+          <h3>Digital Marketing Lead</h3>
+          <div class="company-name">TCS · Chennai</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Full-time</span>
+        <span class="meta-tag">🏢 On-site</span>
+        <span class="meta-tag">2-4 yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹8-14 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+    <!-- Job 3 -->
+    <div class="job-card fade-up" style="transition-delay:0.2s">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#FF5C35;color:#fff;">W</div>
+        <div>
+          <h3>UX Designer</h3>
+          <div class="company-name">Wipro · Hyderabad</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Hybrid</span>
+        <span class="meta-tag">🏠 Hybrid</span>
+        <span class="meta-tag">1-3 yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹6-12 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+    <!-- Job 4 -->
+    <div class="job-card fade-up" style="transition-delay:0.3s">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#F59E0B;color:#fff;">F</div>
+        <div>
+          <h3>Sales Manager</h3>
+          <div class="company-name">Freshworks · Chennai</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Full-time</span>
+        <span class="meta-tag">🏢 On-site</span>
+        <span class="meta-tag">5+ yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹20-30 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+    <!-- Job 5 -->
+    <div class="job-card fade-up" style="transition-delay:0.4s">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#7C3AED;color:#fff;">Z</div>
+        <div>
+          <h3>Python Backend Engineer</h3>
+          <div class="company-name">Zoho · Chennai</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Full-time</span>
+        <span class="meta-tag">🏠 Remote</span>
+        <span class="meta-tag">2-5 yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹10-20 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+    <!-- Job 6 -->
+    <div class="job-card fade-up" style="transition-delay:0.5s">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:#0EA5E9;color:#fff;">A</div>
+        <div>
+          <h3>Data Analyst</h3>
+          <div class="company-name">Accenture · Mumbai</div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag type">Full-time</span>
+        <span class="meta-tag">🏢 On-site</span>
+        <span class="meta-tag">1-2 yrs</span>
+      </div>
+      <div class="job-card-footer">
+        <div class="salary-range">₹5-9 LPA</div>
+        <button class="apply-btn" onclick="openModal()">Apply Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR EMPLOYERS / SEEKERS -->
+<section id="employers" style="background:var(--light)">
+  <div class="section-header">
+    <div class="section-label">WHO IS IT FOR?</div>
+    <h2 class="section-title">Built for Everyone</h2>
+    <p class="section-sub">Whether you're hiring or seeking, HireHub has the right tools for you.</p>
+  </div>
+  <div class="split">
+    <div class="split-card dark fade-up">
+      <div class="icon-big">🏢</div>
+      <h2>For Business Owners & Employers</h2>
+      <p>Post jobs, find verified candidates, and manage your entire hiring pipeline from one simple dashboard.</p>
+      <ul class="feature-list">
+        <li>Post jobs and reach 2M+ job seekers</li>
+        <li>Access full resume database</li>
+        <li>Featured job placements for faster hiring</li>
+        <li>Advanced analytics & applicant tracking</li>
+        <li>Branded company profile page</li>
+        <li>Priority customer support</li>
+      </ul>
+      <a href="#pricing" class="cta-btn">See Employer Plans →</a>
+    </div>
+    <div class="split-card light-blue fade-up" style="transition-delay:0.15s">
+      <div class="icon-big">👤</div>
+      <h2>For Job Seekers</h2>
+      <p>Create your profile, upload your resume, and get discovered by top employers across India — completely FREE, always.</p>
+      <ul class="feature-list">
+        <li>100% Free — forever, no hidden fees</li>
+        <li>One-click apply to thousands of jobs</li>
+        <li>Job alerts straight to your email</li>
+        <li>Resume builder & profile tips</li>
+        <li>Track all your applications easily</li>
+        <li>Get noticed by top recruiters</li>
+      </ul>
+      <a href="#" class="cta-btn" onclick="openModal()">Create Free Profile →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <div class="section-label">PRICING</div>
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-sub">Job seekers always free. Employers pay only for what they need.</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="pricing-card fade-up">
+      <div class="plan-name">Starter</div>
+      <div class="price">₹<span>0</span> <span class="per">/ month</span></div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 1 Active Job Post</li>
+        <li><span class="check">✓</span> Basic Company Profile</li>
+        <li><span class="check">✓</span> Up to 50 Applications</li>
+        <li><span class="check">✓</span> Email Support</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal()">Get Started Free</button>
+    </div>
+    <!-- Pro -->
+    <div class="pricing-card popular fade-up" style="transition-delay:0.1s">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="price">₹<span>999</span> <span class="per">/ month</span></div>
+      <hr class="pricing-divider" style="border-color:rgba(255,255,255,0.2)">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 10 Active Job Posts</li>
+        <li><span class="check">✓</span> Featured Listings</li>
+        <li><span class="check">✓</span> Unlimited Applications</li>
+        <li><span class="check">✓</span> Resume Database Access</li>
+        <li><span class="check">✓</span> Analytics Dashboard</li>
+        <li><span class="check">✓</span> Priority Support</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal()">Start Pro Plan</button>
+    </div>
+    <!-- Enterprise -->
+    <div class="pricing-card fade-up" style="transition-delay:0.2s">
+      <div class="plan-name">Enterprise</div>
+      <div class="price">₹<span>2999</span> <span class="per">/ month</span></div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> Unlimited Job Posts</li>
+        <li><span class="check">✓</span> Top Featured Placement</li>
+        <li><span class="check">✓</span> Full Resume Database</li>
+        <li><span class="check">✓</span> Branded Company Page</li>
+        <li><span class="check">✓</span> Dedicated Account Manager</li>
+        <li><span class="check">✓</span> Custom Integrations</li>
+        <li><span class="check">✓</span> 24/7 Phone Support</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal()">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-header">
+    <div class="section-label">TESTIMONIALS</div>
+    <h2 class="section-title">What Our Users Say</h2>
+    <p class="section-sub">Thousands of people found their dream jobs and perfect hires through HireHub.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I got 3 interview calls within a week of creating my profile on HireHub. The platform is so simple and completely free. Got placed at a great company!"</blockquote>
+      <div class="testi-author">
+        <div class="author-avatar" style="background:#4F46E5;">P</div>
+        <div>
+          <div class="author-name">Priya Krishnan</div>
+          <div class="author-role">Software Engineer, Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.15s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"As a business owner, finding quality candidates used to take months. With HireHub Pro, we hired 3 great people in 2 weeks. Worth every rupee!"</blockquote>
+      <div class="testi-author">
+        <div class="author-avatar" style="background:#FF5C35;">R</div>
+        <div>
+          <div class="author-name">Rajesh Kumar</div>
+          <div class="author-role">CEO, TechStart Solutions</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.3s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The job alerts feature is amazing. I got notified immediately about relevant jobs. The application tracking dashboard is super helpful too!"</blockquote>
+      <div class="testi-author">
+        <div class="author-avatar" style="background:#059669;">A</div>
+        <div>
+          <div class="author-name">Arun Selvam</div>
+          <div class="author-role">Marketing Manager, Coimbatore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner fade-up">
+  <h2>Ready to Find Your Next Opportunity?</h2>
+  <p>Join 2 million job seekers who trust HireHub. Sign up free in under 2 minutes.</p>
+  <button class="btn-white" onclick="openModal()">🚀 Get Started — It's Free</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Hire<span>Hub</span></a>
+      <p>India's fastest growing job platform. Connecting talent with opportunity since 2024.</p>
+    </div>
+    <div class="footer-col">
+      <h4>For Job Seekers</h4>
+      <ul>
+        <li><a href="#">Browse Jobs</a></li>
+        <li><a href="#">Create Profile</a></li>
+        <li><a href="#">Resume Tips</a></li>
+        <li><a href="#">Job Alerts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For Employers</h4>
+      <ul>
+        <li><a href="#">Post a Job</a></li>
+        <li><a href="#">Pricing Plans</a></li>
+        <li><a href="#">Resume Search</a></li>
+        <li><a href="#">Employer Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 HireHub. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">tw</a>
+      <a href="#" class="social-btn">fb</a>
+      <a href="#" class="social-btn">ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919999999999" class="wa-btn" target="_blank">💬</a>
+
+<!-- COOKIE -->
+<div class="cookie-bar" id="cookieBar">
+  <p>🍪 We use cookies to improve your experience. By continuing, you agree to our <a href="#" style="color:var(--accent)">Privacy Policy</a>.</p>
+  <button class="accept" onclick="document.getElementById('cookieBar').style.display='none'">Accept All</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Welcome to HireHub</h2>
+    <p>Sign up or log in to get started</p>
+    <div class="tab-switcher">
+      <button class="tab-btn active" onclick="setTab(this, 'seeker')">Job Seeker</button>
+      <button class="tab-btn" onclick="setTab(this, 'employer')">Employer</button>
+    </div>
+    <button class="google-btn">
+      <span style="font-weight:700;color:#4285F4">G</span> Continue with Google
+    </button>
+    <div class="divider-text">or</div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="form-submit">Create Free Account</button>
+  </div>
+</div>
+
+<script>
+  // Modal
+  function openModal() { document.getElementById('modal').classList.add('active'); }
+  function closeModal() { document.getElementById('modal').classList.remove('active'); }
+  function closeModalOnBg(e) { if (e.target.id === 'modal') closeModal(); }
+
+  function setTab(btn, type) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
