@@ -316,6 +316,26 @@
     gap: 1.5rem;
   }
 
+  .jobs-empty {
+    grid-column: 1 / -1;
+    border: 1.5px dashed var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    background: var(--light);
+    text-align: center;
+  }
+
+  .jobs-empty h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .jobs-empty p {
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
   .job-card {
     background: var(--white);
     border: 1.5px solid var(--border);
@@ -724,6 +744,23 @@
   .modal h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
   .modal p { color: var(--gray); font-size: 0.875rem; margin-bottom: 1.5rem; }
 
+  .user-pill {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.82rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .user-pill.active { display: inline-flex; }
+
   .tab-switcher {
     display: flex; background: var(--light);
     border-radius: 10px; padding: 4px;
@@ -741,6 +778,17 @@
   }
 
   .tab-btn.active { background: var(--white); color: var(--navy); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .helper-link {
+    border: none;
+    background: none;
+    color: var(--blue);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    padding: 0;
+    text-decoration: underline;
+  }
 
   .form-group { margin-bottom: 1rem; }
 
@@ -800,6 +848,18 @@
 
   .divider-text::before { left: 0; }
   .divider-text::after { right: 0; }
+
+  .auth-message {
+    min-height: 1.2rem;
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .auth-message.error { color: #B42318; }
+  .auth-message.success { color: #0D7A3A; }
+
+  .hidden { display: none !important; }
 
   /* WHATSAPP */
   .wa-btn {
@@ -871,7 +931,9 @@
     <li><a href="#employers">For Employers</a></li>
   </ul>
   <div class="nav-btns">
-    <a href="#" class="btn-ghost" onclick="openModal()">Login</a>
+    <span id="userPill" class="user-pill"></span>
+    <a href="#" id="logoutBtn" class="btn-ghost hidden">Logout</a>
+    <a href="#" id="loginBtn" class="btn-ghost" onclick="openModal()">Login</a>
     <a href="#" class="btn-primary" onclick="openModal()">Sign Up Free</a>
   </div>
 </nav>
@@ -916,20 +978,20 @@
         </div>
       </div>
       <div class="featured-card">
-        <div class="company-logo" style="background:#1246AC;color:#fff;">G</div>
+        <div class="company-logo" style="background:#1246AC;color:#fff;">✓</div>
         <div class="job-info">
-          <h4>Senior Frontend Developer</h4>
-          <p>Google India · Chennai · Full-time</p>
+          <h4>Verified vacancies only</h4>
+          <p>No demo listings are shown on this page.</p>
         </div>
-        <div class="salary">₹18-28 LPA</div>
+        <div class="salary">Live data</div>
       </div>
       <div class="featured-card">
-        <div class="company-logo" style="background:#FF5C35;color:#fff;">Z</div>
+        <div class="company-logo" style="background:#FF5C35;color:#fff;">i</div>
         <div class="job-info">
-          <h4>Product Manager</h4>
-          <p>Zoho Corp · Remote · Full-time</p>
+          <h4>Fresh listings update automatically</h4>
+          <p>Login to continue once openings are published.</p>
         </div>
-        <div class="salary">₹22-35 LPA</div>
+        <div class="salary">Coming soon</div>
       </div>
     </div>
   </div>
@@ -990,119 +1052,10 @@
     <a href="#" class="btn-outline">View All Jobs →</a>
   </div>
   <div class="jobs-grid">
-    <!-- Job 1 -->
-    <div class="job-card fade-up">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#4F46E5;color:#fff;">I</div>
-        <div>
-          <h3>React Frontend Developer</h3>
-          <div class="company-name">Infosys · Bengaluru</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Full-time</span>
-        <span class="meta-tag">🏠 Remote</span>
-        <span class="meta-tag">3-5 yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹12-18 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
-    </div>
-    <!-- Job 2 -->
-    <div class="job-card fade-up" style="transition-delay:0.1s">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#059669;color:#fff;">T</div>
-        <div>
-          <h3>Digital Marketing Lead</h3>
-          <div class="company-name">TCS · Chennai</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Full-time</span>
-        <span class="meta-tag">🏢 On-site</span>
-        <span class="meta-tag">2-4 yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹8-14 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
-    </div>
-    <!-- Job 3 -->
-    <div class="job-card fade-up" style="transition-delay:0.2s">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#FF5C35;color:#fff;">W</div>
-        <div>
-          <h3>UX Designer</h3>
-          <div class="company-name">Wipro · Hyderabad</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Hybrid</span>
-        <span class="meta-tag">🏠 Hybrid</span>
-        <span class="meta-tag">1-3 yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹6-12 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
-    </div>
-    <!-- Job 4 -->
-    <div class="job-card fade-up" style="transition-delay:0.3s">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#F59E0B;color:#fff;">F</div>
-        <div>
-          <h3>Sales Manager</h3>
-          <div class="company-name">Freshworks · Chennai</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Full-time</span>
-        <span class="meta-tag">🏢 On-site</span>
-        <span class="meta-tag">5+ yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹20-30 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
-    </div>
-    <!-- Job 5 -->
-    <div class="job-card fade-up" style="transition-delay:0.4s">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#7C3AED;color:#fff;">Z</div>
-        <div>
-          <h3>Python Backend Engineer</h3>
-          <div class="company-name">Zoho · Chennai</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Full-time</span>
-        <span class="meta-tag">🏠 Remote</span>
-        <span class="meta-tag">2-5 yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹10-20 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
-    </div>
-    <!-- Job 6 -->
-    <div class="job-card fade-up" style="transition-delay:0.5s">
-      <div class="job-card-top">
-        <div class="company-logo" style="background:#0EA5E9;color:#fff;">A</div>
-        <div>
-          <h3>Data Analyst</h3>
-          <div class="company-name">Accenture · Mumbai</div>
-        </div>
-      </div>
-      <div class="job-meta">
-        <span class="meta-tag type">Full-time</span>
-        <span class="meta-tag">🏢 On-site</span>
-        <span class="meta-tag">1-2 yrs</span>
-      </div>
-      <div class="job-card-footer">
-        <div class="salary-range">₹5-9 LPA</div>
-        <button class="apply-btn" onclick="openModal()">Apply Now</button>
-      </div>
+    <div class="jobs-empty fade-up">
+      <h3>No live vacancies are published yet</h3>
+      <p>Demo jobs were removed. Sign in to continue and check back for verified openings.</p>
+      <button class="btn-primary" onclick="openModal()">Login to Continue</button>
     </div>
   </div>
 </section>
@@ -1312,39 +1265,232 @@
 <div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <h2>Welcome to HireHub</h2>
-    <p>Sign up or log in to get started</p>
+    <h2 id="authTitle">Welcome to HireHub</h2>
+    <p id="authSubtitle">Sign in to continue with your account</p>
     <div class="tab-switcher">
-      <button class="tab-btn active" onclick="setTab(this, 'seeker')">Job Seeker</button>
-      <button class="tab-btn" onclick="setTab(this, 'employer')">Employer</button>
+      <button class="tab-btn active" type="button" onclick="setTab(this, 'login')">Login</button>
+      <button class="tab-btn" type="button" onclick="setTab(this, 'signup')">Sign Up</button>
     </div>
-    <button class="google-btn">
+    <button class="google-btn" id="googleAuthBtn" type="button">
       <span style="font-weight:700;color:#4285F4">G</span> Continue with Google
     </button>
     <div class="divider-text">or</div>
-    <div class="form-group">
-      <label>Email Address</label>
-      <input type="email" placeholder="you@example.com">
+    <div class="form-group hidden" id="nameGroup">
+      <label for="authName">Full Name</label>
+      <input id="authName" type="text" placeholder="Your name">
     </div>
     <div class="form-group">
-      <label>Password</label>
-      <input type="password" placeholder="••••••••">
+      <label for="authEmail">Email Address</label>
+      <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
     </div>
-    <button class="form-submit">Create Free Account</button>
+    <div class="form-group">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="form-submit" id="authSubmit" type="button">Login</button>
+    <button id="forgotPasswordBtn" class="helper-link" type="button">Forgot password?</button>
+    <div id="authMessage" class="auth-message"></div>
   </div>
 </div>
 
-<script>
-  // Modal
-  function openModal() { document.getElementById('modal').classList.add('active'); }
-  function closeModal() { document.getElementById('modal').classList.remove('active'); }
-  function closeModalOnBg(e) { if (e.target.id === 'modal') closeModal(); }
+<script type="module">
+  import {
+    login,
+    signup,
+    logout,
+    getUser,
+    requestPasswordRecovery,
+    oauthLogin,
+    AuthError,
+    MissingIdentityError
+  } from 'https://esm.sh/@netlify/identity';
 
-  function setTab(btn, type) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+  const authUi = {
+    mode: 'login',
+    modal: document.getElementById('modal'),
+    loginBtn: document.getElementById('loginBtn'),
+    logoutBtn: document.getElementById('logoutBtn'),
+    userPill: document.getElementById('userPill'),
+    title: document.getElementById('authTitle'),
+    subtitle: document.getElementById('authSubtitle'),
+    nameGroup: document.getElementById('nameGroup'),
+    nameInput: document.getElementById('authName'),
+    emailInput: document.getElementById('authEmail'),
+    passwordInput: document.getElementById('authPassword'),
+    submitBtn: document.getElementById('authSubmit'),
+    forgotBtn: document.getElementById('forgotPasswordBtn'),
+    googleBtn: document.getElementById('googleAuthBtn'),
+    message: document.getElementById('authMessage')
+  };
+
+  function setMessage(text, type = '') {
+    authUi.message.className = `auth-message ${type}`.trim();
+    authUi.message.textContent = text;
   }
 
+  function clearMessage() {
+    setMessage('');
+  }
+
+  function setLoading(isLoading) {
+    authUi.submitBtn.disabled = isLoading;
+    authUi.googleBtn.disabled = isLoading;
+    authUi.forgotBtn.disabled = isLoading;
+    authUi.submitBtn.textContent = isLoading
+      ? (authUi.mode === 'login' ? 'Logging In...' : 'Creating Account...')
+      : (authUi.mode === 'login' ? 'Login' : 'Create Free Account');
+  }
+
+  function getFriendlyAuthError(error) {
+    if (error instanceof MissingIdentityError) {
+      return 'Identity is not configured for this site yet.';
+    }
+    if ((error?.message || '').toLowerCase().includes('unsupported provider')) {
+      return 'Google sign-in is not enabled yet. Please login with email and password.';
+    }
+    if (!(error instanceof AuthError)) {
+      return 'Something went wrong. Please try again.';
+    }
+    if (error.status === 401) return 'Invalid email or password.';
+    if (error.status === 404) return 'Account not found.';
+    if (error.status === 422) return 'Please check the email and password format.';
+    if (error.status === 403) return 'This action is not allowed on this site.';
+    return error.message || 'Authentication failed.';
+  }
+
+  function updateAuthUI(user) {
+    const isLoggedIn = Boolean(user);
+    authUi.loginBtn.classList.toggle('hidden', isLoggedIn);
+    authUi.logoutBtn.classList.toggle('hidden', !isLoggedIn);
+    authUi.userPill.classList.toggle('active', isLoggedIn);
+    authUi.userPill.textContent = isLoggedIn ? (user.userMetadata?.full_name || user.email || 'Signed in') : '';
+  }
+
+  async function refreshUserState() {
+    const user = await getUser();
+    updateAuthUI(user);
+    return user;
+  }
+
+  async function handleSubmit() {
+    clearMessage();
+    const email = authUi.emailInput.value.trim();
+    const password = authUi.passwordInput.value;
+    const name = authUi.nameInput.value.trim();
+
+    if (!email || !password) {
+      setMessage('Email and password are required.', 'error');
+      return;
+    }
+    if (authUi.mode === 'signup' && !name) {
+      setMessage('Please enter your full name for sign up.', 'error');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      if (authUi.mode === 'login') {
+        await login(email, password);
+        await refreshUserState();
+        setMessage('Logged in successfully.', 'success');
+      } else {
+        const user = await signup(email, password, { full_name: name });
+        if (user.emailVerified) {
+          setMessage('Account created and signed in.', 'success');
+          await refreshUserState();
+        } else {
+          setMessage('Account created. Please confirm via the email inbox.', 'success');
+        }
+      }
+      setTimeout(closeModal, 700);
+    } catch (error) {
+      setMessage(getFriendlyAuthError(error), 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleForgotPassword() {
+    clearMessage();
+    const email = authUi.emailInput.value.trim();
+    if (!email) {
+      setMessage('Enter your email first, then try password recovery.', 'error');
+      return;
+    }
+    setLoading(true);
+    try {
+      await requestPasswordRecovery(email);
+      setMessage('Password reset email sent.', 'success');
+    } catch (error) {
+      setMessage(getFriendlyAuthError(error), 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleLogout(event) {
+    event.preventDefault();
+    clearMessage();
+    try {
+      await logout();
+    } catch (_) {
+      // Ignore server-side logout failures and still clear local UI state.
+    }
+    updateAuthUI(null);
+  }
+
+  async function handleGoogleLogin() {
+    clearMessage();
+    setLoading(true);
+    try {
+      await oauthLogin('google');
+    } catch (error) {
+      setMessage(getFriendlyAuthError(error), 'error');
+      setLoading(false);
+    }
+  }
+
+  function setTab(btn, type) {
+    authUi.mode = type;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const isSignup = type === 'signup';
+    authUi.nameGroup.classList.toggle('hidden', !isSignup);
+    authUi.forgotBtn.classList.toggle('hidden', isSignup);
+    authUi.title.textContent = isSignup ? 'Create your HireHub account' : 'Welcome back';
+    authUi.subtitle.textContent = isSignup
+      ? 'Sign up to apply and get job alerts'
+      : 'Sign in to continue with your account';
+    authUi.passwordInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+    authUi.submitBtn.textContent = isSignup ? 'Create Free Account' : 'Login';
+    clearMessage();
+  }
+
+  // Modal
+  function openModal() {
+    authUi.modal.classList.add('active');
+  }
+  function closeModal() {
+    authUi.modal.classList.remove('active');
+  }
+  function closeModalOnBg(e) {
+    if (e.target.id === 'modal') closeModal();
+  }
+
+  authUi.submitBtn.addEventListener('click', handleSubmit);
+  authUi.forgotBtn.addEventListener('click', handleForgotPassword);
+  authUi.logoutBtn.addEventListener('click', handleLogout);
+  authUi.googleBtn.addEventListener('click', handleGoogleLogin);
+
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+  window.closeModalOnBg = closeModalOnBg;
+  window.setTab = setTab;
+
+  refreshUserState();
+
+  // Modal
   // Scroll animations
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
